@@ -1,0 +1,56 @@
+<form [formGroup]="form">
+  <div class="form-wrapper">
+
+    <div class="form-floating">
+      <input (blur)="checkPassenger()" formControlName="email" class="form-control" id="email" type="text" placeholder="Email" />
+      <label for="email">Email</label>
+
+       <div class="invalid-feedback d-block" *ngIf="form.controls.email.invalid && (form.controls.email.dirty || form.controls.email.touched)">
+        <div *ngIf="form.controls.email.errors">
+          Email is invalid
+        </div>
+       </div>
+    </div>
+
+    <div class="form-floating">
+      <input formControlName="firstName" class="form-control" id="firstName" type="text" placeholder="First Name" />
+      <label for="firstName">First Name</label>
+      <div class="invalid-feedback d-block" *ngIf="form.controls.firstName.invalid && (form.controls.firstName.dirty || form.controls.firstName.touched)">
+
+          <div *ngIf="form.controls.firstName.errors">
+            First name is invalid
+          </div>
+        </div>
+    </div>
+
+    <div class="form-floating">
+      <input formControlName="lastName" class="form-control" id="lastName" type="text" placeholder="Last Name" />
+      <label for="lastName">Last Name</label>
+       <div class="invalid-feedback d-block" *ngIf="form.controls.lastName.invalid && (form.controls.lastName.dirty || form.controls.lastName.touched)">
+          <div *ngIf="form.controls.lastName.errors">
+            Last name is invalid
+          </div>
+
+        </div>
+
+    </div>
+
+    <div class="radio-group">
+      <div>
+        <input formControlName="isFemale" id="gender-female" class="form-check-input" [value]="true" type="radio" />
+        <label class="form-check-label" for="gender-female">Female</label>
+      </div>
+      <div>
+        <input formControlName="isFemale" id="gender-male" class="form-check-input" [value]="false" type="radio" />
+        <label class="form-check-label" for="gender-male">Male</label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button (click)="register()" type="submit" class="btn btn-primary">
+        Login <i class="fa fa-sign-in" aria-hidden="true"></i>
+      </button>
+    </div>
+
+  </div>
+</form>
